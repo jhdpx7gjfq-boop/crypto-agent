@@ -64,19 +64,18 @@ def download_ohlcv_kraken(symbol):
         ohlcv_data = []
         for candle in ohlcv_raw:
             ts_seconds = int(candle[0])
-            ts_millis = ts_seconds * 1000
             record = {
-                'timestamp': str(ts_millis),
-                'open': str(candle[1]),
-                'high': str(candle[2]),
-                'low': str(candle[3]),
-                'close': str(candle[4]),
-                'volume': str(candle[6]),
-                'close_time': str(ts_millis + 86400000),
-                'quote_asset_volume': str(candle[5]),
+                'timestamp': ts_seconds,
+                'open': float(candle[1]),
+                'high': float(candle[2]),
+                'low': float(candle[3]),
+                'close': float(candle[4]),
+                'volume': float(candle[6]),
+                'close_time': ts_seconds + 86400,
+                'quote_asset_volume': float(candle[5]),
                 'number_of_trades': int(candle[7]),
-                'taker_buy_base_volume': '0',
-                'taker_buy_quote_volume': '0',
+                'taker_buy_base_volume': 0.0,
+                'taker_buy_quote_volume': 0.0,
                 'ignore': 0
             }
             ohlcv_data.append(record)
