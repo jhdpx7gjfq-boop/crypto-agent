@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-12-27T19:25:48.182687",
+  "phase": 5,
+  "engine": "NARMEngine",
+  "gate_threshold": 65,
+  "data_coverage": "32.9%",
+  "results": {
+    "BTCUSDT": {
+      "narm_score": 12.673332156860855,
+      "narrative_strength": 12.5,
+      "adoption_velocity": 12.5,
+      "capital_rotation": 12.5,
+      "rotation_valid": false
+    },
+    "ETHUSDT": {
+      "narm_score": 12.949830681281986,
+      "narrative_strength": 12.5,
+      "adoption_velocity": 12.5,
+      "capital_rotation": 12.5,
+      "rotation_valid": false
+    },
+    "SOLUSDT": {
+      "narm_score": 12.787118771721246,
+      "narrative_strength": 12.5,
+      "adoption_velocity": 12.5,
+      "capital_rotation": 12.5,
+      "rotation_valid": false
+    }
+  }
+}
