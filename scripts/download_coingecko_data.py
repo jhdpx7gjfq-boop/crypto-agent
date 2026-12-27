@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Download complete OHLCV data from CoinGecko for 2020-2026
+Download complete OHLCV data from Kraken API for 2020-2026
 
 Usage:
   python3 scripts/download_coingecko_data.py
@@ -17,16 +17,16 @@ import os
 from datetime import datetime, timedelta
 import time
 
-def get_coingecko_id(symbol):
-    """Map trading symbol to CoinGecko ID"""
+def get_kraken_pair(symbol):
+    """Map trading symbol to Kraken pair"""
     mapping = {
-        'BTCUSDT': 'bitcoin',
-        'ETHUSDT': 'ethereum',
-        'SOLUSDT': 'solana'
+        'BTCUSDT': 'XBTUSDT',
+        'ETHUSDT': 'ETHUSDT',
+        'SOLUSDT': 'SOLUSDT'
     }
     return mapping.get(symbol)
 
-def download_ohlcv_coingecko(symbol, start_date, end_date):
+def download_ohlcv_kraken(symbol):
     """
     Download OHLCV data from CoinGecko
 
