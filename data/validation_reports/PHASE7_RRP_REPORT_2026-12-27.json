@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-12-27T19:27:57.587874",
+  "phase": 7,
+  "engine": "RRPEngine",
+  "gate_threshold": 70,
+  "data_coverage": "32.9%",
+  "results": {
+    "BTCUSDT": {
+      "revival_probability": 18.585044095359848,
+      "stage": "dead",
+      "snapshot_health": 12.5,
+      "volume_signature": 30.0,
+      "community_activity": 6.875,
+      "technical_confirmation": 28.081470476799232,
+      "is_revival": false
+    },
+    "ETHUSDT": {
+      "revival_probability": 19.939546439234686,
+      "stage": "dead",
+      "snapshot_health": 12.5,
+      "volume_signature": 30.0,
+      "community_activity": 6.875,
+      "technical_confirmation": 34.853982196173426,
+      "is_revival": false
+    },
+    "SOLUSDT": {
+      "revival_probability": 17.813088052341097,
+      "stage": "dead",
+      "snapshot_health": 12.5,
+      "volume_signature": 30.0,
+      "community_activity": 6.875,
+      "technical_confirmation": 24.22169026170549,
+      "is_revival": false
+    }
+  }
+}
