@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-12-27T19:24:57.744053",
+  "phase": 4,
+  "engine": "X20Scanner",
+  "gate_threshold": 70,
+  "data_coverage": "32.9%",
+  "results": {
+    "BTCUSDT": {
+      "combined_score": 14.290651293564032,
+      "fundamental_score": 15.0,
+      "narrative_score": 12.5,
+      "quantitative_score": 15.662605174256129,
+      "team_quality": "unknown",
+      "adoption_stage": "emerging",
+      "is_opportunity": false
+    },
+    "ETHUSDT": {
+      "combined_score": 14.636468158277301,
+      "fundamental_score": 15.0,
+      "narrative_score": 12.5,
+      "quantitative_score": 17.045872633109205,
+      "team_quality": "unknown",
+      "adoption_stage": "emerging",
+      "is_opportunity": false
+    },
+    "SOLUSDT": {
+      "combined_score": 14.409902956308198,
+      "fundamental_score": 15.0,
+      "narrative_score": 12.5,
+      "quantitative_score": 16.13961182523279,
+      "team_quality": "unknown",
+      "adoption_stage": "emerging",
+      "is_opportunity": false
+    }
+  }
+}
