@@ -1,0 +1,102 @@
+{
+  "timestamp": "2026-12-27T19:29:59.854449",
+  "phase": 8,
+  "engine": "RPM X20 Optimizer",
+  "execution_mode": "Governance-Constrained Analysis",
+  "data_coverage": "32.9% (721 candles vs 2,190 required)",
+  "phase_8_requirements": {
+    "gate_1_windows": {
+      "requirement": "\u226571 rolling windows",
+      "needed_candles": 2190,
+      "formula": "(60 train + 30 test + 30 step) * 71 iterations",
+      "available": 721,
+      "status": "INSUFFICIENT"
+    },
+    "gate_2_trades": {
+      "requirement": "\u2265200 trades minimum",
+      "purpose": "Statistical confidence",
+      "available": "Unknown (would need backtest)",
+      "status": "UNKNOWN"
+    },
+    "gate_3_profit_factor": {
+      "requirement": ">1.3",
+      "purpose": "Strategy profitability",
+      "available": "Unknown (would need backtest)",
+      "status": "UNKNOWN"
+    },
+    "gate_4_drawdown": {
+      "requirement": "<25%",
+      "purpose": "Risk management",
+      "available": "Unknown (would need backtest)",
+      "status": "UNKNOWN"
+    },
+    "gate_5_walkforward": {
+      "requirement": "Walk-forward validation PASS",
+      "purpose": "No lookahead bias, real-world validity",
+      "available": "Cannot compute with 1 window",
+      "status": "BLOCKED"
+    }
+  },
+  "phase_8_components": {
+    "walk_forward_validator": {
+      "purpose": "Generate rolling windows, validate no lookahead bias",
+      "status": "OPERATIONAL (blocked by data)",
+      "windows_possible": 1,
+      "windows_needed": 71
+    },
+    "regime_detector": {
+      "purpose": "Detect market regime changes",
+      "status": "OPERATIONAL",
+      "data_required": "Minimal"
+    },
+    "mfe_mae_analyzer": {
+      "purpose": "Maximum Favorable/Adverse Excursion analysis",
+      "status": "OPERATIONAL",
+      "data_required": "Minimal"
+    },
+    "parameter_optimizer": {
+      "purpose": "Optimize trading parameters via Optuna",
+      "status": "OPERATIONAL (limited by windows)",
+      "parameters": [
+        "entry_threshold",
+        "exit_threshold",
+        "position_size",
+        "risk_per_trade"
+      ]
+    },
+    "overfit_detector": {
+      "purpose": "Detect and penalize overfitting",
+      "status": "OPERATIONAL (limited by windows)",
+      "oos_requirement": "71 windows for validation"
+    },
+    "exit_engine": {
+      "purpose": "Dynamic exit rule optimization",
+      "status": "OPERATIONAL",
+      "data_required": "Minimal"
+    }
+  },
+  "governance_cascade": {
+    "phase_3_verdict": "INCONCLUSIVE (data insufficient)",
+    "phase_3_impact": "Cannot generate 71 WFV windows",
+    "phase_8_impact": "Blocked at gate 1 (window generation)",
+    "principle": "No synthetic fallback - real data only"
+  },
+  "what_phase_8_would_do_with_adequate_data": {
+    "step_1": "Generate 71 rolling windows (60d train, 30d test, 30d step)",
+    "step_2": "Run BCE strategy on each window",
+    "step_3": "Backtest all 71 out-of-sample periods",
+    "step_4": "Collect performance metrics (Profit Factor, Sharpe, Drawdown)",
+    "step_5": "Detect overfit via consistency ratio",
+    "step_6": "Optimize parameters with Optuna",
+    "step_7": "Re-validate on OOS data",
+    "step_8": "Generate final performance report",
+    "output": "Production-ready backtest validation"
+  },
+  "current_verdict": {
+    "status": "BLOCKED",
+    "reason": "Phase 3 INCONCLUSIVE \u2192 Phase 8 cascading constraint",
+    "windows_available": 1,
+    "windows_needed": 71,
+    "recommendation": "Provide 2,190+ daily candles (6+ years) for full optimization"
+  }
+}
